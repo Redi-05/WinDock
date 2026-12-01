@@ -9,7 +9,12 @@ add_executable(WinDock WIN32
     src/preview.cpp
     src/menu.cpp
     src/config.cpp
+    src/globals.cpp
 )
+
+if (MSVC)
+    target_link_options(WinDock PRIVATE "/ENTRY:wWinMainCRTStartup")
+endif()
 
 target_compile_features(WinDock PRIVATE cxx_std_20)
 target_compile_definitions(WinDock PRIVATE UNICODE _UNICODE)

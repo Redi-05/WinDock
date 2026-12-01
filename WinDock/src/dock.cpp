@@ -60,7 +60,7 @@ static void UpdateLayeredFromBitmap(HWND hwnd, Gdiplus::Bitmap* bitmap, int x, i
     Gdiplus::Rect lockRect(0, 0, width, height);
     Gdiplus::BitmapData bitmapData;
 
-    if (bitmap->LockBits(&lockRect, Gdiplus::ImageLockModeRead, Gdiplus::PixelFormat32bppPARGB, &bitmapData) == Gdiplus::Ok) {
+    if (bitmap->LockBits(&lockRect, Gdiplus::ImageLockModeRead, PixelFormat32bppPARGB, &bitmapData) == Gdiplus::Ok) {
         memcpy(bits, bitmapData.Scan0, width * height * 4);
         bitmap->UnlockBits(&bitmapData);
     }
@@ -120,7 +120,7 @@ void RenderDock() {
     int width = clientRect.right;
     int height = clientRect.bottom;
 
-    Gdiplus::Bitmap bitmap(width, height, Gdiplus::PixelFormat32bppARGB);
+    Gdiplus::Bitmap bitmap(width, height, PixelFormat32bppARGB);
     Gdiplus::Graphics graphics(&bitmap);
 
     graphics.SetSmoothingMode(Gdiplus::SmoothingModeAntiAlias);
@@ -181,14 +181,11 @@ void RenderDock() {
 
         graphics.DrawImage(
             item.bitmap.get(),
-            (REAL)item.rect.left,
-            (REAL)item.rect.top,
-            (REAL)iconSize,
-            (REAL)iconSize,
-            0.0f,
-            0.0f,
-            (REAL)item.bitmap->GetWidth(),
-            (REAL)item.bitmap->GetHeight(),
+            destination,
+            source.X,
+            source.Y,
+            source.Width,
+            source.Height,
             Gdiplus::UnitPixel,
             &attributes);
         }
