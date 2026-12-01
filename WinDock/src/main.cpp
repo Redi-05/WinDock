@@ -1,5 +1,7 @@
 #include "common.hpp"
 
+using namespace Gdiplus;
+
 namespace windock {
 
 static int RunGuard(int argumentCount, LPWSTR* arguments) {

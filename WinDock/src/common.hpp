@@ -85,6 +85,7 @@ void HideTaskbar();
 void RestoreTaskbar();
 void StartGuard();
 void MonitorGuard();
+void CreateDockWindows();
 std::wstring ToLower(std::wstring value);
 std::wstring GetExePath(HWND hwnd);
 std::wstring FileNameOf(const std::wstring& path);

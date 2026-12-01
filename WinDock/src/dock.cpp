@@ -1,8 +1,5 @@
 #include "common.hpp"
-#undef min
-#undef max
-std::min<int>(a, b)
-std::max<int>(a, b)
+
 namespace windock {
 
 static int IconSizeFor(int iconCenter, int mouseX) {
