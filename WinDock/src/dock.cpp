@@ -1,5 +1,7 @@
 #include "common.hpp"
 
+using Gdiplus::REAL;
+
 namespace windock {
 
 static int IconSizeFor(int iconCenter, int mouseX) {
