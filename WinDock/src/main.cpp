@@ -2,49 +2,6 @@
 
 using namespace Gdiplus;
 
-namespace windock {
-
-static int RunGuard(int argumentCount, LPWSTR* arguments) {
-    if (argumentCount < 7) return 0;
-
-    DWORD processId = (DWORD)wcstoul(arguments[2], nullptr, 10);
-
-    RECT originalWorkArea = {
-        (LONG)_wtoi(arguments[3]),
-        (LONG)_wtoi(arguments[4]),
-        (LONG)_wtoi(arguments[5]),
-        (LONG)_wtoi(arguments[6])
-    };
-
-    HANDLE process = OpenProcess(SYNCHRONIZE, FALSE, processId);
-
-    if (process) {
-        WaitForSingleObject(process, INFINITE);
-        CloseHandle(process);
-    }
-
-    HWND taskbar = FindWindowW(L"Shell_TrayWnd", nullptr);
-
-    if (taskbar && !IsWindowVisible(taskbar)) {
-        ShowWindow(taskbar, SW_SHOW);
-    }
-
-    SystemParametersInfoW(SPI_SETWORKAREA, 0, &originalWorkArea,
-                          SPIF_UPDATEINIFILE | SPIF_SENDCHANGE);
-
-    return 0;
-}
-
-static LONG WINAPI CrashHandler(EXCEPTION_POINTERS*) {
-    RestoreTaskbar();
-    return EXCEPTION_EXECUTE_HANDLER;
-}
-
-static BOOL WINAPI ConsoleHandler(DWORD) {
-    RestoreTaskbar();
-    return FALSE;
-}
-
 int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, LPWSTR commandLine, int) {
     int argumentCount = 0;
     LPWSTR* arguments = CommandLineToArgvW(commandLine, &argumentCount);
@@ -92,6 +49,50 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, LPWSTR commandLine, int) {
     GdiplusShutdown(gdiplusToken);
 
     return 0;
+}
+
+
+namespace windock {
+
+static int RunGuard(int argumentCount, LPWSTR* arguments) {
+    if (argumentCount < 7) return 0;
+
+    DWORD processId = (DWORD)wcstoul(arguments[2], nullptr, 10);
+
+    RECT originalWorkArea = {
+        (LONG)_wtoi(arguments[3]),
+        (LONG)_wtoi(arguments[4]),
+        (LONG)_wtoi(arguments[5]),
+        (LONG)_wtoi(arguments[6])
+    };
+
+    HANDLE process = OpenProcess(SYNCHRONIZE, FALSE, processId);
+
+    if (process) {
+        WaitForSingleObject(process, INFINITE);
+        CloseHandle(process);
+    }
+
+    HWND taskbar = FindWindowW(L"Shell_TrayWnd", nullptr);
+
+    if (taskbar && !IsWindowVisible(taskbar)) {
+        ShowWindow(taskbar, SW_SHOW);
+    }
+
+    SystemParametersInfoW(SPI_SETWORKAREA, 0, &originalWorkArea,
+                          SPIF_UPDATEINIFILE | SPIF_SENDCHANGE);
+
+    return 0;
+}
+
+static LONG WINAPI CrashHandler(EXCEPTION_POINTERS*) {
+    RestoreTaskbar();
+    return EXCEPTION_EXECUTE_HANDLER;
+}
+
+static BOOL WINAPI ConsoleHandler(DWORD) {
+    RestoreTaskbar();
+    return FALSE;
 }
 
 }
