@@ -1,0 +1,3 @@
+# Ajoute ici les exe a epingler, un par ligne
+# Exemple :
+# C:\Program Files\Google\Chrome\Application\chrome.exe

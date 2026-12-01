@@ -1,0 +1,39 @@
+# Build
+build/
+out/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+
+# Visual Studio
+.vs/
+.vscode/
+*.user
+*.suo
+*.sln.docstates
+
+# Compiled binaries
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.lib
+*.exp
+*.idb
+*.res
+*.log
+
+# Windows
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Archives / releases
+*.zip
+*.7z
+*.rar
+
+# Local config that may contain machine-specific paths
+pinned.local.txt
