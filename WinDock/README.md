@@ -1,18 +1,22 @@
-# WinDock v0.1.1
+# WinDock v0.2
 
 Dock minimaliste pour Windows 11, en Win32 natif.
 
-## Compilation
+## Changements v0.2
 
-Dans VS Code, ouvre un terminal PowerShell puis execute :
+- Code separe en plusieurs fichiers.
+- Process de garde pour restaurer la barre des taches si WinDock est tue.
+- Dock a emplacements fixes : les icones ne debordent plus.
+- Animation de glissement plus stable.
+- Icones 256 px et rendu GDI+ haute qualite.
+- Etats visibles : epinglee non ouverte, ouverte, active.
+- Menu contextuel avec fermeture normale et kill.
+- Work area etendue apres masquage de la taskbar pour les fenetres plein ecran.
+
+## Compilation
 
 ```powershell
 & "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\Common7\Tools\Launch-VsDevShell.ps1" -Arch amd64
-```
-
-Puis :
-
-```powershell
 cmake -S . -B build -G "Visual Studio 17 2022" -A x64
 cmake --build build --config Release
 .\build\Release\WinDock.exe
@@ -20,22 +24,10 @@ cmake --build build --config Release
 
 ## Applications epinglees
 
-Ajoute les chemins d'executables dans `pinned.txt`, un par ligne.
+Ajoute les chemins dans `pinned.txt`, un par ligne.
 
-## Fonctionnement
+## Restauration de la taskbar
 
-- La barre des taches native est masquee au demarrage.
-- Une zone invisible de 3 pixels en bas revele le dock.
-- Le dock affiche les applications epinglees et ouvertes.
-- Le survol grossit les icones autour du curseur.
-- Le survol d'une application ouverte affiche des previews DWM.
-- Le clic droit ouvre un menu contextuel.
-- La fermeture propre restaure la barre des taches native.
+WinDock lance un petit processus de garde. Si `WinDock.exe` est tue, le garde restaure la taskbar et la work area. Si le garde est tue, WinDock le relance.
 
-## Corrections v0.1.1
-
-- Renommage de `small` en `smallIcon` pour eviter le conflit avec le type Windows `small`.
-- Ajout de `windowsx.h` pour `GET_X_LPARAM` et `GET_Y_LPARAM`.
-- Definition de `WINVER` et `_WIN32_WINNT` pour `TPM_NOANIM`.
-- Conversion explicite des types `LONG` en `int` pour `std::min` et `std::max`.
-- Suppression des redefine warnings liees a `WIN32_LEAN_AND_MEAN` et `NOMINMAX`.
+Si les deux processus sont tues en meme temps, relancer WinDock puis le fermer normalement restaure la taskbar.
